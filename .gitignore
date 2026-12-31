@@ -3,4 +3,4 @@ baksmali.jar
 node_modules/
 smalis/
 protos/
-cst-output.json
+tests/outputs/

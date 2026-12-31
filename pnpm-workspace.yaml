@@ -1,3 +1,5 @@
 allowBuilds:
   tree-sitter: true
+  tree-sitter-proto@https://codeload.github.com/coder3101/tree-sitter-proto/tar.gz/d3bef82b0049d92d7f2f2b05870ff9b13c7f9eae: true
   tree-sitter-smali: true
+  tree-sitter-smali@https://codeload.github.com/tree-sitter-grammars/tree-sitter-smali/tar.gz/3ed14a35f01cb210387b21c041822dda275af0c4: true
