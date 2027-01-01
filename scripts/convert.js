@@ -26,6 +26,7 @@ const BOXED_OR_COMMON = {
     "Lcom/google/protobuf/ByteString;": "bytes",
 };
 
+const WRAPPERS_IMPORT = "google/protobuf/wrappers.proto";
 const WELL_KNOWN = {
     "Lcom/google/protobuf/Any;": ["google.protobuf.Any", "google/protobuf/any.proto"],
     "Lcom/google/protobuf/Empty;": ["google.protobuf.Empty", "google/protobuf/empty.proto"],
@@ -33,6 +34,16 @@ const WELL_KNOWN = {
     "Lcom/google/protobuf/Duration;": ["google.protobuf.Duration", "google/protobuf/duration.proto"],
     "Lcom/google/protobuf/Struct;": ["google.protobuf.Struct", "google/protobuf/struct.proto"],
     "Lcom/google/protobuf/Value;": ["google.protobuf.Value", "google/protobuf/struct.proto"],
+    "Lcom/google/protobuf/DoubleValue;": ["google.protobuf.DoubleValue", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/FloatValue;": ["google.protobuf.FloatValue", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/Int64Value;": ["google.protobuf.Int64Value", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/UInt64Value;": ["google.protobuf.UInt64Value", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/Int32Value;": ["google.protobuf.Int32Value", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/UInt32Value;": ["google.protobuf.UInt32Value", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/BoolValue;": ["google.protobuf.BoolValue", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/StringValue;": ["google.protobuf.StringValue", WRAPPERS_IMPORT],
+    "Lcom/google/protobuf/BytesValue;": ["google.protobuf.BytesValue", WRAPPERS_IMPORT],
+    "Lcom/google/rpc/Status;": ["bilibili.rpc.Status", "bilibili/rpc/status.proto"],
 };
 
 const REPEATED_ELEMENT_TYPES = {
@@ -412,6 +423,24 @@ async function main() {
         const parent = fullName.slice(0, fullName.lastIndexOf("$"));
         if (!nestedByParent.has(parent)) nestedByParent.set(parent, []);
         nestedByParent.get(parent).push(unit);
+    }
+
+    // 有些 Java 外部类只有嵌套 protobuf 消息（如 BAPILiveRTCUserProto$User），
+    // 为其补一个容器 message，保证 .pkg.Outer.Inner 形式的引用可解析。
+    const topLevelNames = new Set(units
+        .filter((unit) => unit.kind === "message")
+        .map((unit) => stripDescriptor(unit.descriptor)));
+    for (const parent of nestedByParent.keys()) {
+        if (topLevelNames.has(parent)) continue;
+        units.push({
+            "kind": "message",
+            "descriptor": `L${parent};`,
+            "superDescriptor": "",
+            "interfaces": [],
+            "fields": [],
+            "methods": [],
+        });
+        topLevelNames.add(parent);
     }
 
     const packages = new Map();
