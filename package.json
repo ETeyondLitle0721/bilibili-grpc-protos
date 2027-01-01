@@ -25,6 +25,7 @@
   "dependencies": {
     "tree-sitter": "^0.25.1",
     "tree-sitter-proto": "github:coder3101/tree-sitter-proto",
-    "tree-sitter-smali": "github:tree-sitter-grammars/tree-sitter-smali"
+    "tree-sitter-smali": "github:tree-sitter-grammars/tree-sitter-smali",
+    "tree-sitter-xml": "github:panicinc/tree-sitter-xml"
   }
 }

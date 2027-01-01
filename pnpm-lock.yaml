@@ -194,6 +194,9 @@ importers:
       tree-sitter-smali:
         specifier: github:tree-sitter-grammars/tree-sitter-smali
         version: https://codeload.github.com/tree-sitter-grammars/tree-sitter-smali/tar.gz/3ed14a35f01cb210387b21c041822dda275af0c4(tree-sitter@0.25.1)
+      tree-sitter-xml:
+        specifier: github:panicinc/tree-sitter-xml
+        version: https://codeload.github.com/panicinc/tree-sitter-xml/tar.gz/53dfc22f454c18be9f1852b473044346480666be(tree-sitter@0.25.1)
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -529,6 +532,16 @@ packages:
       tree-sitter:
         optional: true
 
+  tree-sitter-xml@https://codeload.github.com/panicinc/tree-sitter-xml/tar.gz/53dfc22f454c18be9f1852b473044346480666be:
+    resolution: {gitHosted: true, integrity: sha512-7jB7EKUTKeHzFASNXf6J8+PqbLlYq6hBqWs0qb5vGXFRFp0RCZSfnbnklnFJhKkdbsKQNPGW/xA2sQ5B+nSoPg==, tarball: https://codeload.github.com/panicinc/tree-sitter-xml/tar.gz/53dfc22f454c18be9f1852b473044346480666be}
+    version: 0.1.0
+    peerDependencies:
+      tree-sitter: ^0.21.0
+      tree_sitter: '*'
+    peerDependenciesMeta:
+      tree_sitter:
+        optional: true
+
   tree-sitter@0.25.1:
     resolution: {integrity: sha512-mrcEdkYtHfrK1A6fs3O6FxkBo0Qig5XUXqHhxUOQu0bmPo00QF4XaSx4edpazdHwxnSCjlGKGgIqWdaN4dvTLA==}
 
@@ -859,6 +872,11 @@ snapshots:
       node-addon-api: 8.9.2
       node-gyp-build: 4.8.4
     optionalDependencies:
+      tree-sitter: 0.25.1
+
+  tree-sitter-xml@https://codeload.github.com/panicinc/tree-sitter-xml/tar.gz/53dfc22f454c18be9f1852b473044346480666be(tree-sitter@0.25.1):
+    dependencies:
+      node-gyp-build: 4.8.4
       tree-sitter: 0.25.1
 
   tree-sitter@0.25.1:
